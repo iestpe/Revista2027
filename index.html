@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revista Institucional ETE - Edicion Mensual Noviembre 2026 (logoete.png)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Playfair Display, Plus Jakarta Sans & Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              dark: '#1f2b1d',
+              DEFAULT: '#2b3a28',
+              light: '#3d5239',
+              muted: '#4e6649'
+            },
+            navy: {
+              DEFAULT: '#0f172a',
+              deep: '#090e1a'
+            },
+            slate: {
+              editorial: '#334155'
+            },
+            paper: {
+              DEFAULT: '#fafaf8',
+              warm: '#f4f2ec',
+              edge: '#e6e2d6'
+            },
+            gold: {
+              DEFAULT: '#c59b27',
+              bright: '#d4af37',
+              light: '#ebd282',
+              dark: '#967214'
+            }
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            playfair: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            lora: ['Lora', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 60%, #070b14 100%);
+      color: #1e293b;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .paper-texture {
+      background-color: #fafaf8;
+      background-image: 
+        radial-gradient(rgba(197, 155, 39, 0.04) 1px, transparent 0),
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 0%, rgba(255, 255, 255, 0) 8%, rgba(255, 255, 255, 0) 92%, rgba(15, 23, 42, 0.04) 100%);
+      background-size: 24px 24px, 100% 100%;
+    }
+
+    .book-viewport {
+      perspective: 2600px;
+      perspective-origin: 50% 48%;
+    }
+
+    .book-stage {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheet {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1.000);
+      cursor: pointer;
+    }
+
+    .sheet.dragging {
+      transition: none !important;
+    }
+
+    .page-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      border-radius: 2px 10px 10px 2px;
+      box-shadow: inset 0 0 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .page-front {
+      z-index: 2;
+      border-left: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    .page-front::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 34px;
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.07) 45%, transparent 100%);
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .page-back {
+      transform: rotateY(180deg);
+      z-index: 1;
+      border-radius: 10px 2px 2px 10px;
+      border-right: 1px solid rgba(15, 23, 42, 0.14);
+    }
+
+    .page-back::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 34px;
+      background: linear-gradient(to left, rgba(15, 23, 42, 0.24) 0%, rgba(15, 23, 42, 0.08) 45%, transparent 100%);
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .page-curl-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .sheet.flipping .page-front .page-curl-overlay {
+      opacity: 1;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 65%, rgba(0,0,0,0.14) 100%);
+    }
+
+    .sheet.flipping .page-back .page-curl-overlay {
+      opacity: 1;
+      background: linear-gradient(270deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.25) 65%, rgba(0,0,0,0.16) 100%);
+    }
+
+    .corner-hint-right {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, transparent 50%, rgba(197, 155, 39, 0.25) 52%, rgba(255, 255, 255, 0.85) 75%, rgba(15, 23, 42, 0.15) 100%);
+      border-top-left-radius: 8px;
+      opacity: 0.45;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .page-front:hover .corner-hint-right {
+      width: 58px;
+      height: 58px;
+      opacity: 0.95;
+    }
+
+    .corner-hint-left {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(225deg, transparent 50%, rgba(197, 155, 39, 0.25) 52%, rgba(255, 255, 255, 0.85) 75%, rgba(15, 23, 42, 0.15) 100%);
+      border-top-right-radius: 8px;
+      opacity: 0.45;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .page-back:hover .corner-hint-left {
+      width: 58px;
+      height: 58px;
+      opacity: 0.95;
+    }
+
+    .book-thickness-left,
+    .book-thickness-right {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 10px;
+      background: repeating-linear-gradient(
+        to right,
+        #e5e0d3,
+        #e5e0d3 1px,
+        #f8f6f0 1px,
+        #f8f6f0 2px
+      );
+      z-index: 0;
+      border-radius: 2px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      transition: opacity 0.4s ease;
+    }
+
+    .book-thickness-left {
+      left: -8px;
+      border-left: 2px solid #1f2b1d;
+    }
+
+    .book-thickness-right {
+      right: -8px;
+      border-right: 2px solid #1f2b1d;
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Cinzel', serif;
+      font-size: 2.65rem;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 8px;
+      padding-left: 2px;
+      color: #2b3a28;
+      font-weight: 800;
+    }
+
+    .page-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .page-scroll::-webkit-scrollbar-thumb {
+      background: rgba(43, 58, 40, 0.25);
+      border-radius: 9999px;
+    }
+
+    @media (max-width: 860px) {
+      .desktop-flipbook-wrapper {
+        display: none !important;
+      }
+      .mobile-flipbook-wrapper {
+        display: flex !important;
+      }
+    }
+
+    @media (min-width: 861px) {
+      .desktop-flipbook-wrapper {
+        display: flex !important;
+      }
+      .mobile-flipbook-wrapper {
+        display: none !important;
+      }
+    }
+
+    .mobile-card-stage {
+      perspective: 1800px;
+    }
+    .mobile-page-card {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
+    }
+    .mobile-page-card.turn-next {
+      transform: rotateY(-18deg) scale(0.97);
+      opacity: 0.35;
+    }
+    .mobile-page-card.turn-prev {
+      transform: rotateY(18deg) scale(0.97);
+      opacity: 0.35;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-gold/30">
+
+  <!-- BARRA SUPERIOR INSTITUCIONAL -->
+  <header class="w-full bg-navy-deep/90 backdrop-blur-md border-b border-gold/25 px-4 py-2.5 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-olive border border-gold/60 flex items-center justify-center shadow-inner shrink-0">
+          <svg class="w-6 h-6 text-gold-bright" viewBox="0 0 64 64" fill="none">
+            <path d="M32 4L54 13V31C54 45.5 44.5 56.2 32 60C19.5 56.2 10 45.5 10 31V13L32 4Z" fill="#2b3a28" stroke="#d4af37" stroke-width="3"/>
+            <path d="M32 12L46 18V31C46 41 39.8 48.8 32 51.8C24.2 48.8 18 41 18 31V18L32 12Z" stroke="#c59b27" stroke-width="1.5"/>
+            <circle cx="32" cy="30" r="7" stroke="#d4af37" stroke-width="2"/>
+            <path d="M23 41L41 21M41 41L23 21" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-gold-bright uppercase">Ejercito del Peru &bull; COEDE</span>
+          </div>
+          <h1 class="font-cinzel text-sm sm:text-base font-bold text-white tracking-wide leading-tight">
+            REVISTA INSTITUCIONAL ETE <span class="text-gold-light font-sans font-normal text-xs hidden sm:inline">| Edicion Noviembre 2026</span>
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="goToPage(1)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-gold/25 text-white text-xs font-semibold border border-white/15 hover:border-gold/50 transition flex items-center gap-1.5" title="Ir a Portada">
+          <svg class="w-3.5 h-3.5 text-gold-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span class="hidden sm:inline">Portada</span>
+        </button>
+
+        <button onclick="goToPage(2)" class="px-3 py-1.5 rounded-lg bg-olive hover:bg-olive-light text-white text-xs font-semibold border border-gold/40 transition flex items-center gap-1.5" title="Ir al Indice Interactivo">
+          <svg class="w-3.5 h-3.5 text-gold-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Indice</span>
+        </button>
+
+        <button id="fullscreenBtn" onclick="toggleFullscreen()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition flex items-center gap-1.5" title="Pantalla Completa">
+          <svg class="w-3.5 h-3.5 text-gold-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          <span class="hidden md:inline">Pantalla Completa</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AREA PRINCIPAL DEL FLIPBOOK (ESCRITORIO: DOBLE PAGINA 3D) -->
+  <main class="flex-1 flex flex-col items-center justify-center px-2 sm:px-6 py-3 relative overflow-hidden">
+    
+    <div class="text-center mb-2 hidden sm:flex items-center gap-2 text-[11px] text-slate-300/80 tracking-wide">
+      <span class="inline-block w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+      <span>Haz clic en las esquinas, arrastra las hojas o usa las flechas del teclado para pasar de pagina</span>
+    </div>
+
+    <!-- CONTENEDOR ESCRITORIO 3D -->
+    <div class="desktop-flipbook-wrapper w-full max-w-[1160px] flex-1 items-center justify-center my-auto">
+      <div class="book-viewport w-full flex items-center justify-center">
+        <div id="bookStage" class="book-stage w-[96vw] max-w-[1060px] h-[72vh] min-h-[540px] max-h-[680px]">
+          <div id="thicknessLeft" class="book-thickness-left opacity-0"></div>
+          <div id="thicknessRight" class="book-thickness-right"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENEDOR MOVIL / TABLET VERTICAL -->
+    <div class="mobile-flipbook-wrapper w-full max-w-md flex-1 flex-col items-center justify-center my-1">
+      <div class="mobile-card-stage w-full">
+        <div id="mobilePageCard" class="mobile-page-card w-full min-h-[70vh] rounded-xl shadow-2xl overflow-hidden paper-texture border border-gold/30 relative">
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BARRA DE NAVEGACION INFERIOR -->
+  <footer class="w-full bg-navy-deep/95 backdrop-blur-md border-t border-gold/25 px-4 py-2.5 z-50">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <button id="prevBtn" onclick="prevPage()" class="px-4 py-2 rounded-xl bg-olive hover:bg-olive-light disabled:opacity-40 disabled:pointer-events-none text-white text-xs sm:text-sm font-semibold border border-gold/40 shadow-lg transition flex items-center gap-2">
+        <svg class="w-4 h-4 text-gold-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        <span>Anterior</span>
+      </button>
+
+      <div class="flex flex-col items-center flex-1 max-w-xs">
+        <span id="pageIndicator" class="text-xs sm:text-sm font-cinzel font-bold text-gold-light tracking-wider">
+          Portada &bull; Pagina 1 de 14
+        </span>
+        <div class="w-full h-1.5 bg-white/10 rounded-full mt-1.5 overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-gold-dark via-gold to-gold-bright transition-all duration-500 rounded-full" style="width: 7.14%"></div>
+        </div>
+      </div>
+
+      <button id="nextBtn" onclick="nextPage()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-olive to-olive-light hover:from-olive-light hover:to-olive text-white text-xs sm:text-sm font-semibold border border-gold/50 shadow-lg transition flex items-center gap-2">
+        <span>Siguiente</span>
+        <svg class="w-4 h-4 text-gold-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- NOTIFICACION FLOTANTE PERSONALIZADA -->
+  <div id="toastMsg" class="fixed top-16 left-1/2 -translate-x-1/2 bg-navy border border-gold/60 text-white text-xs font-medium px-4 py-2 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-[100]">
+    Mensaje del sistema
+  </div>
+
+  <script>
+    const Artworks = {
+      eteCrest: `
+        <img src="logoete.png" alt="Logo ETE - Disciplina, Lealtad, Eficiencia" class="w-full h-full object-contain drop-shadow-lg" />
+      `,
+
+      coverHero: `
+        <img src="image072.jpg" alt="Campeones de la Escuela Tecnica del Ejercito" class="w-full h-full object-cover object-center" />
+      `,
+
+      marchaInf: `
+        <svg viewBox="0 0 500 260" class="w-full h-full object-cover">
+          <defs>
+            <linearGradient id="coastGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#334155"/>
+              <stop offset="50%" stop-color="#475569"/>
+              <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="260" fill="url(#coastGrad)"/>
+          <polygon points="180,0 500,0 500,260 250,260" fill="#57534e"/>
+          <polygon points="240,0 500,0 500,220 310,220" fill="#44403c"/>
+          <polygon points="0,80 190,80 250,260 0,260" fill="#0f2942"/>
+          <path d="M10 130Q80 122 160 132M15 175Q95 166 195 178M20 220Q110 212 225 224" stroke="#bae6fd" stroke-width="2" stroke-opacity="0.45" fill="none"/>
+          <g>
+            <g transform="translate(165, 115)">
+              <rect x="8" y="22" width="22" height="36" rx="5" fill="#3d5239" stroke="#1f2b1d"/>
+              <rect x="8" y="38" width="22" height="4" fill="#eab308"/>
+              <circle cx="19" cy="12" r="8" fill="#4e6649" stroke="#c59b27"/>
+              <rect x="10" y="58" width="8" height="26" fill="#2b3a28"/>
+              <rect x="20" y="58" width="8" height="26" fill="#2b3a28"/>
+            </g>
+            <g transform="translate(220, 128)">
+              <rect x="8" y="24" width="26" height="42" rx="6" fill="#3d5239" stroke="#1f2b1d"/>
+              <rect x="8" y="42" width="26" height="5" fill="#eab308"/>
+              <circle cx="21" cy="13" r="9" fill="#4e6649" stroke="#c59b27"/>
+              <rect x="11" y="66" width="9" height="32" fill="#2b3a28"/>
+              <rect x="23" y="66" width="9" height="32" fill="#2b3a28"/>
+            </g>
+            <g transform="translate(285, 138)">
+              <rect x="8" y="26" width="32" height="52" rx="7" fill="#2b3a28" stroke="#1f2b1d" stroke-width="1.5"/>
+              <rect x="8" y="48" width="32" height="6" fill="#facc15"/>
+              <circle cx="24" cy="14" r="11" fill="#3d5239" stroke="#d4af37" stroke-width="1.5"/>
+              <rect x="12" y="78" width="11" height="40" fill="#1f2b1d"/>
+              <rect x="26" y="78" width="11" height="40" fill="#1f2b1d"/>
+            </g>
+          </g>
+          <rect x="14" y="14" width="175" height="24" rx="4" fill="#0f172a" fill-opacity="0.8"/>
+          <text x="24" y="30" fill="#f3e09c" font-size="10" font-weight="700" letter-spacing="1">MARCHA TACTICA &bull; 147.o ANIV.</text>
+        </svg>
+      `,
+
+      carreraInf: `
+        <svg viewBox="0 0 500 250" class="w-full h-full object-cover">
+          <rect width="500" height="250" fill="#cbd5e1"/>
+          <rect x="0" y="95" width="500" height="55" fill="#3d5239"/>
+          <polygon points="0,150 500,150 500,250 0,250" fill="#475569"/>
+          <line x1="0" y1="228" x2="500" y2="228" stroke="#facc15" stroke-width="5"/>
+          <line x1="120" y1="45" x2="120" y2="145" stroke="#1e293b" stroke-width="3"/>
+          <polygon points="120,45 158,56 120,68" fill="#0284c7"/>
+          <line x1="210" y1="40" x2="210" y2="145" stroke="#1e293b" stroke-width="3"/>
+          <polygon points="210,40 248,51 210,63" fill="#dc2626"/>
+          <g transform="translate(135, 92)">
+            <circle cx="35" cy="22" r="14" fill="#d97706"/>
+            <path d="M12 40C12 36 58 36 58 40L64 95H6L12 40Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+            <rect x="14" y="95" width="42" height="58" fill="#3d5239"/>
+          </g>
+          <g transform="translate(225, 86)">
+            <circle cx="38" cy="22" r="15" fill="#b45309"/>
+            <path d="M12 41C12 37 64 37 64 41L70 100H6L12 41Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+            <rect x="15" y="100" width="46" height="62" fill="#2b3a28"/>
+          </g>
+          <g transform="translate(318, 92)">
+            <circle cx="35" cy="22" r="14" fill="#d97706"/>
+            <path d="M12 40C12 36 58 36 58 40L64 95H6L12 40Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+            <rect x="14" y="95" width="42" height="58" fill="#3d5239"/>
+          </g>
+          <rect x="14" y="14" width="190" height="24" rx="4" fill="#0284c7"/>
+          <text x="24" y="30" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="1">INFANTERIA, ACCION! &bull; ETE</text>
+        </svg>
+      `,
+
+      homenajeInf: `
+        <svg viewBox="0 0 500 250" class="w-full h-full object-cover">
+          <rect width="500" height="250" fill="#1e293b"/>
+          <rect x="280" y="65" width="210" height="125" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <polygon points="280,65 490,65 490,95 280,115" fill="#38bdf8" fill-opacity="0.35"/>
+          <g transform="translate(55, 85)">
+            <circle cx="35" cy="18" r="12" fill="#3d5239" stroke="#d4af37" stroke-width="1.5"/>
+            <rect x="18" y="32" width="34" height="58" rx="4" fill="#2b3a28"/>
+            <rect x="18" y="55" width="34" height="5" fill="#facc15"/>
+            <line x1="28" y1="90" x2="28" y2="145" stroke="#3d5239" stroke-width="11" stroke-linecap="round"/>
+            <line x1="42" y1="90" x2="88" y2="85" stroke="#3d5239" stroke-width="11" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(145, 85)">
+            <circle cx="35" cy="18" r="12" fill="#3d5239" stroke="#d4af37" stroke-width="1.5"/>
+            <rect x="18" y="32" width="34" height="58" rx="4" fill="#2b3a28"/>
+            <rect x="18" y="55" width="34" height="5" fill="#facc15"/>
+            <line x1="28" y1="90" x2="28" y2="145" stroke="#3d5239" stroke-width="11" stroke-linecap="round"/>
+            <line x1="42" y1="90" x2="88" y2="85" stroke="#3d5239" stroke-width="11" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(390, 92)">
+            <circle cx="24" cy="16" r="11" fill="#2b3a28" stroke="#d4af37" stroke-width="1.5"/>
+            <rect x="10" y="29" width="28" height="65" fill="#1f2b1d" stroke="#d4af37"/>
+          </g>
+          <rect x="14" y="14" width="215" height="24" rx="4" fill="#2b3a28" stroke="#d4af37"/>
+          <text x="24" y="30" fill="#f3e09c" font-size="10" font-weight="700" letter-spacing="1">BATALLA DE TARAPACA &bull; 147.o ANIV.</text>
+        </svg>
+      `,
+
+      clausuraEsp: `
+        <svg viewBox="0 0 500 245" class="w-full h-full object-cover">
+          <rect width="500" height="245" fill="#e2e8f0"/>
+          <rect x="0" y="20" width="500" height="165" fill="#dc2626"/>
+          <rect x="0" y="75" width="500" height="65" fill="#ffffff"/>
+          <g transform="translate(65, 58)">
+            <circle cx="28" cy="18" r="12" fill="#2b3a28" stroke="#d4af37" stroke-width="2"/>
+            <rect x="10" y="32" width="36" height="85" rx="3" fill="#2b3a28"/>
+            <rect x="16" y="45" width="12" height="6" fill="#d4af37"/>
+          </g>
+          <g transform="translate(155, 58)">
+            <circle cx="28" cy="18" r="12" fill="#2b3a28" stroke="#d4af37" stroke-width="2"/>
+            <rect x="10" y="32" width="36" height="85" rx="3" fill="#2b3a28"/>
+            <rect x="16" y="45" width="12" height="6" fill="#d4af37"/>
+          </g>
+          <g transform="translate(245, 54)">
+            <circle cx="30" cy="18" r="13" fill="#1f2b1d" stroke="#facc15" stroke-width="2.5"/>
+            <rect x="10" y="33" width="40" height="88" rx="3" fill="#1f2b1d"/>
+            <rect x="17" y="46" width="14" height="7" fill="#facc15"/>
+          </g>
+          <g transform="translate(340, 58)">
+            <circle cx="28" cy="18" r="12" fill="#2b3a28" stroke="#d4af37" stroke-width="2"/>
+            <rect x="10" y="32" width="36" height="85" rx="3" fill="#2b3a28"/>
+            <rect x="16" y="45" width="12" height="6" fill="#d4af37"/>
+          </g>
+          <rect x="0" y="185" width="500" height="60" fill="#991b1b"/>
+          <rect x="14" y="14" width="225" height="24" rx="4" fill="#0f172a" fill-opacity="0.85"/>
+          <text x="24" y="30" fill="#f3e09c" font-size="10" font-weight="700" letter-spacing="1">CLAUSURA ESPECIALIZACION &bull; COEDE</text>
+        </svg>
+      `,
+
+      admision2027: `
+        <svg viewBox="0 0 500 245" class="w-full h-full object-cover">
+          <rect width="500" height="245" fill="#cbd5e1"/>
+          <rect x="0" y="130" width="500" height="115" fill="#94a3b8"/>
+          <g transform="translate(165, 58)">
+            <ellipse cx="75" cy="32" rx="52" ry="18" fill="#2b3a28" stroke="#1f2b1d" stroke-width="2"/>
+            <rect x="15" y="26" width="50" height="8" fill="#2b3a28"/>
+            <line x1="25" y1="10" x2="135" y2="10" stroke="#0f172a" stroke-width="3"/>
+          </g>
+          <g transform="translate(45, 70)">
+            <circle cx="24" cy="18" r="11" fill="#78716c"/>
+            <rect x="10" y="31" width="28" height="46" fill="#a8a29e"/>
+            <rect x="12" y="77" width="24" height="68" fill="#2b3a28"/>
+          </g>
+          <g transform="translate(185, 95)">
+            <circle cx="20" cy="16" r="10" fill="#1e293b"/>
+            <rect x="8" y="28" width="24" height="95" fill="#0f172a"/>
+            <line x1="20" y1="30" x2="20" y2="55" stroke="#dc2626" stroke-width="3"/>
+          </g>
+          <g transform="translate(230, 98)">
+            <circle cx="20" cy="16" r="10" fill="#1e293b"/>
+            <rect x="8" y="28" width="24" height="92" fill="#1e293b"/>
+            <line x1="20" y1="30" x2="20" y2="55" stroke="#dc2626" stroke-width="3"/>
+          </g>
+          <g transform="translate(275, 100)">
+            <circle cx="20" cy="16" r="10" fill="#1e293b"/>
+            <rect x="8" y="28" width="24" height="90" fill="#0f172a"/>
+          </g>
+          <g transform="translate(320, 102)">
+            <circle cx="20" cy="16" r="10" fill="#1e293b"/>
+            <rect x="8" y="28" width="24" height="88" fill="#3d5239"/>
+          </g>
+          <rect x="14" y="14" width="205" height="24" rx="4" fill="#2b3a28" stroke="#d4af37"/>
+          <text x="24" y="30" fill="#f3e09c" font-size="10" font-weight="700" letter-spacing="1">ADMISION ANTICIPADA AF-2027</text>
+        </svg>
+      `,
+
+      intercambioArg: `
+        <svg viewBox="0 0 500 245" class="w-full h-full object-cover">
+          <rect width="500" height="245" fill="#fef3c7"/>
+          <rect x="0" y="0" width="500" height="220" fill="#78350f"/>
+          <line x1="125" y1="0" x2="125" y2="220" stroke="#451a03" stroke-width="2"/>
+          <line x1="250" y1="0" x2="250" y2="220" stroke="#451a03" stroke-width="2"/>
+          <line x1="375" y1="0" x2="375" y2="220" stroke="#451a03" stroke-width="2"/>
+          <rect x="145" y="22" width="42" height="30" fill="#fafaf8" stroke="#d4af37" stroke-width="1.5"/>
+          <rect x="205" y="22" width="42" height="30" fill="#fafaf8" stroke="#d4af37" stroke-width="1.5"/>
+          <rect x="265" y="22" width="42" height="30" fill="#fafaf8" stroke="#d4af37" stroke-width="1.5"/>
+          <g transform="translate(80, 75)">
+            <circle cx="26" cy="18" r="12" fill="#3d5239" stroke="#d4af37"/>
+            <rect x="8" y="32" width="36" height="90" rx="4" fill="#3d5239"/>
+            <rect x="10" y="122" width="32" height="45" fill="#d6d3d1"/>
+          </g>
+          <g transform="translate(175, 72)">
+            <circle cx="28" cy="18" r="13" fill="#a8a29e"/>
+            <rect x="8" y="33" width="40" height="92" rx="4" fill="#a8a29e"/>
+            <rect x="11" y="125" width="34" height="45" fill="#2b3a28"/>
+          </g>
+          <g transform="translate(275, 82)">
+            <circle cx="25" cy="16" r="11" fill="#64748b" stroke="#38bdf8"/>
+            <rect x="8" y="29" width="34" height="86" rx="4" fill="#475569"/>
+            <rect x="10" y="115" width="30" height="45" fill="#cbd5e1"/>
+          </g>
+          <g transform="translate(360, 78)">
+            <circle cx="26" cy="17" r="11" fill="#64748b" stroke="#38bdf8"/>
+            <rect x="8" y="30" width="36" height="88" rx="4" fill="#475569"/>
+            <rect x="10" y="118" width="32" height="45" fill="#cbd5e1"/>
+          </g>
+          <rect x="14" y="14" width="225" height="24" rx="4" fill="#0f172a" fill-opacity="0.85"/>
+          <text x="24" y="30" fill="#f3e09c" font-size="10" font-weight="700" letter-spacing="1">COOPERACION PERU - ARGENTINA</text>
+        </svg>
+      `,
+
+      sustentacionTap: `
+        <svg viewBox="0 0 500 245" class="w-full h-full object-cover">
+          <rect width="500" height="245" fill="#92400e"/>
+          <rect x="130" y="28" width="240" height="135" fill="#f8fafc" stroke="#1e293b" stroke-width="4"/>
+          <rect x="142" y="38" width="216" height="18" fill="#0284c7"/>
+          <circle cx="215" cy="95" r="26" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          <rect x="255" y="75" width="85" height="42" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+          <rect x="78" y="45" width="18" height="125" fill="#dc2626"/>
+          <rect x="84" y="45" width="6" height="125" fill="#ffffff"/>
+          <rect x="404" y="45" width="18" height="125" fill="#2b3a28"/>
+          <g transform="translate(32, 85)">
+            <circle cx="22" cy="16" r="10" fill="#1e293b"/>
+            <rect x="8" y="28" width="28" height="85" rx="3" fill="#2b3a28" stroke="#d4af37"/>
+          </g>
+          <g transform="translate(425, 85)">
+            <circle cx="22" cy="16" r="10" fill="#1e293b"/>
+            <rect x="8" y="28" width="28" height="85" rx="3" fill="#2b3a28" stroke="#d4af37"/>
+          </g>
+          <rect x="14" y="14" width="215" height="24" rx="4" fill="#0f172a" fill-opacity="0.88"/>
+          <text x="24" y="30" fill="#f3e09c" font-size="10" font-weight="700" letter-spacing="1">SUSTENTACION TAP &bull; PROM. AF-2026</text>
+        </svg>
+      `,
+
+      modernizacionTech: `
+        <svg viewBox="0 0 500 220" class="w-full h-full object-cover">
+          <rect width="500" height="220" fill="#f1f5f9"/>
+          <rect x="30" y="22" width="440" height="150" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="135" y="32" width="255" height="135" rx="6" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+          <rect x="143" y="40" width="239" height="118" fill="#1e293b"/>
+          <circle cx="265" cy="98" r="34" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+          <polygon points="245,82 285,82 298,112 235,112" fill="#0284c7" stroke="#facc15" stroke-width="1.5"/>
+          <circle cx="295" cy="96" r="14" fill="#eab308"/>
+          <g transform="translate(82, 72)">
+            <circle cx="24" cy="16" r="11" fill="#1e293b"/>
+            <rect x="8" y="29" width="32" height="58" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+            <rect x="10" y="87" width="28" height="55" fill="#1e293b"/>
+            <line x1="38" y1="42" x2="72" y2="34" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <rect x="14" y="12" width="225" height="22" rx="4" fill="#2b3a28" stroke="#d4af37"/>
+          <text x="24" y="27" fill="#f3e09c" font-size="9.5" font-weight="700" letter-spacing="1">AULAS INTELIGENTES HUAWEI &bull; ETE</text>
+        </svg>
+      `,
+
+      clausuraMuniciones: `
+        <svg viewBox="0 0 500 245" class="w-full h-full object-cover">
+          <rect width="500" height="245" fill="#e2e8f0"/>
+          <polygon points="222,155 278,155 268,62 232,62" fill="#57534e"/>
+          <circle cx="250" cy="42" r="8" fill="#292524"/>
+          <rect x="243" y="48" width="14" height="16" fill="#292524"/>
+          <line x1="255" y1="50" x2="275" y2="35" stroke="#292524" stroke-width="2.5"/>
+          <line x1="175" y1="22" x2="175" y2="155" stroke="#64748b" stroke-width="2"/>
+          <polygon points="175,22 140,32 175,45" fill="#475569"/>
+          <line x1="250" y1="12" x2="250" y2="62" stroke="#64748b" stroke-width="2"/>
+          <polygon points="250,12 215,20 250,30" fill="#dc2626"/>
+          <line x1="325" y1="22" x2="325" y2="155" stroke="#64748b" stroke-width="2"/>
+          <polygon points="325,22 292,32 325,45" fill="#2b3a28"/>
+          <rect x="95" y="155" width="310" height="45" fill="#94a3b8"/>
+          <g fill="#a8a29e" stroke="#2b3a28" stroke-width="1">
+            <rect x="115" y="138" width="270" height="22" rx="2"/>
+            <rect x="130" y="158" width="240" height="24" rx="2"/>
+          </g>
+          <rect x="14" y="14" width="230" height="24" rx="4" fill="#0f172a" fill-opacity="0.88"/>
+          <text x="24" y="30" fill="#f3e09c" font-size="10" font-weight="700" letter-spacing="1">IX PROGRAMA MUNICIONES (IATG)</text>
+        </svg>
+      `,
+
+      podioDeportivo: `
+        <svg viewBox="0 0 500 245" class="w-full h-full object-cover">
+          <rect width="500" height="245" fill="#0284c7"/>
+          <polygon points="0,155 500,155 500,245 0,245" fill="#dc2626"/>
+          <polygon points="40,170 460,170 490,245 10,245" fill="#2563eb"/>
+          <g transform="translate(155, 65)">
+            <circle cx="28" cy="16" r="11" fill="#dc2626"/>
+            <rect x="14" y="29" width="28" height="48" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>
+            <line x1="22" y1="77" x2="22" y2="122" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+            <line x1="34" y1="68" x2="88" y2="52" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(275, 65)">
+            <circle cx="28" cy="16" r="11" fill="#1d4ed8"/>
+            <rect x="14" y="29" width="28" height="48" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+            <line x1="34" y1="77" x2="34" y2="122" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+            <line x1="22" y1="72" x2="-22" y2="62" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+          </g>
+          <rect x="14" y="14" width="235" height="24" rx="4" fill="#0f172a" fill-opacity="0.88"/>
+          <text x="24" y="30" fill="#f3e09c" font-size="10" font-weight="700" letter-spacing="1">FEDEMILPE &bull; PODIO INTERESCUELAS</text>
+        </svg>
+      `,
+
+      campeonesPentatlon: `
+        <svg viewBox="0 0 500 215" class="w-full h-full object-cover">
+          <rect width="500" height="215" fill="#cbd5e1"/>
+          <rect x="0" y="125" width="500" height="90" fill="#64748b"/>
+          <g transform="translate(65, 32)">
+            <polygon points="18,0 32,0 42,45 25,52 8,45" fill="#dc2626"/>
+            <circle cx="25" cy="68" r="24" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+            <text x="25" y="73" text-anchor="middle" fill="#78350f" font-weight="900" font-size="14">1o</text>
+          </g>
+          <rect x="175" y="130" width="55" height="40" fill="#e2e8f0" stroke="#475569"/>
+          <rect x="230" y="108" width="60" height="62" fill="#f8fafc" stroke="#d4af37" stroke-width="2"/>
+          <rect x="290" y="140" width="55" height="30" fill="#e2e8f0" stroke="#475569"/>
+          <g transform="translate(238, 42)">
+            <circle cx="22" cy="14" r="10" fill="#92400e"/>
+            <rect x="10" y="26" width="24" height="40" fill="#0f172a"/>
+            <line x1="10" y1="30" x2="-4" y2="4" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+            <line x1="34" y1="30" x2="48" y2="4" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <rect x="14" y="12" width="245" height="22" rx="4" fill="#2b3a28" stroke="#d4af37"/>
+          <text x="24" y="27" fill="#f3e09c" font-size="9.5" font-weight="700" letter-spacing="1">CAMPEON ABSOLUTO PENTATLON 2026</text>
+        </svg>
+      `,
+
+      aguilaMochilaHF: `
+        <svg viewBox="0 0 500 205" class="w-full h-full object-cover">
+          <defs>
+            <linearGradient id="techBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="205" fill="url(#techBg)"/>
+          <g stroke="#38bdf8" fill="none" opacity="0.45">
+            <circle cx="145" cy="102" r="35" stroke-width="1.5"/>
+            <circle cx="145" cy="102" r="62" stroke-width="1.2" stroke-dasharray="6 4"/>
+            <circle cx="145" cy="102" r="90" stroke-width="1"/>
+          </g>
+          <rect x="115" y="65" width="60" height="75" rx="8" fill="#2b3a28" stroke="#d4af37" stroke-width="2"/>
+          <line x1="162" y1="65" x2="162" y2="18" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+          <rect x="125" y="78" width="40" height="22" rx="3" fill="#090e1a" stroke="#38bdf8"/>
+          <path d="M128 89L136 83L144 94L152 81L161 89" stroke="#22c55e" stroke-width="2" fill="none"/>
+          <g transform="translate(225, 36)">
+            <rect width="245" height="132" rx="8" fill="#ffffff" fill-opacity="0.06" stroke="#d4af37" stroke-opacity="0.4"/>
+            <text x="16" y="26" fill="#f3e09c" font-family="Cinzel, serif" font-weight="700" font-size="12">SISTEMA AGUILA MOCHILA HF</text>
+            <text x="16" y="46" fill="#94a3b8" font-size="9.5">Calculo y Optimizacion Automatizada de</text>
+            <text x="16" y="60" fill="#94a3b8" font-size="9.5">Frecuencias HF en el Teatro de Operaciones</text>
+            <rect x="16" y="76" width="210" height="1" fill="#d4af37" fill-opacity="0.3"/>
+            <text x="16" y="96" fill="#38bdf8" font-size="9.5" font-weight="700">ESPECIALIDAD: MECANICO DE COMUNICACIONES</text>
+            <text x="16" y="114" fill="#cbd5e1" font-size="9.5">Concurso Premio Ejercito del Peru AF-2026</text>
+          </g>
+        </svg>
+      `
+    };
+
+    const PagesData = [
+      {
+        num: 1,
+        title: "Portada",
+        render: () => `
+          <div class="w-full h-full flex flex-col justify-between bg-navy-deep text-white relative overflow-hidden">
+            <div class="absolute inset-0 z-0">
+              ${Artworks.coverHero}
+              <div class="absolute inset-0 bg-gradient-to-b from-navy-deep/85 via-navy-deep/15 to-navy-deep/95"></div>
+            </div>
+
+            <div class="relative z-10 px-6 pt-5 pb-3 border-b border-gold/40 bg-navy-deep/75 backdrop-blur-sm">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[9px] sm:text-[10px] tracking-[0.22em] text-gold-light font-bold uppercase">
+                    Ejercito del Peru &bull; Comando de Educacion y Doctrina
+                  </p>
+                  <h2 class="font-cinzel text-xl sm:text-2xl lg:text-[26px] font-black tracking-wider text-white mt-0.5 leading-none">
+                    REVISTA INSTITUCIONAL <span class="text-gold-bright">ETE</span>
+                  </h2>
+                </div>
+                <div class="w-12 h-14 sm:w-14 sm:h-16 shrink-0">
+                  ${Artworks.eteCrest}
+                </div>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[10px] font-bold tracking-[0.18em] text-gold-bright uppercase bg-olive/85 px-3 py-1 rounded border border-gold/40">
+                <span>Edicion Mensual - Noviembre 2026</span>
+                <span>Lima, Peru</span>
+              </div>
+            </div>
+
+            <div class="relative z-10 px-6 mt-auto mb-2">
+              <span class="inline-block px-2.5 py-0.5 bg-red-700 text-white text-[9px] font-extrabold tracking-widest uppercase rounded mb-1.5 shadow">
+                Especial Institucional
+              </span>
+              <h3 class="font-playfair text-xl sm:text-2xl font-extrabold leading-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                Forjando la Excelencia Tecnica, Tactica y Moral del Ejercito
+              </h3>
+              <p class="text-[11px] text-slate-100 mt-1 max-w-md leading-snug drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                Cronica oficial de las ceremonias, logros deportivos, modernizacion academica e innovacion tecnologica de nuestra Alma Mater.
+              </p>
+            </div>
+
+            <div class="relative z-10 px-5 pb-5 pt-2 bg-gradient-to-t from-navy-deep via-navy-deep/95 to-transparent">
+              <div class="grid grid-cols-2 gap-2">
+                <div onclick="event.stopPropagation(); goToPage(3)" class="cursor-pointer group bg-olive/90 hover:bg-olive border-l-2 border-gold-bright p-2 rounded-r transition">
+                  <span class="text-[9px] font-bold text-gold-light uppercase block">Pag. 03 - 05</span>
+                  <p class="text-[11px] font-bold text-white group-hover:text-gold-light leading-snug">
+                    147.o Aniversario del Arma de Infanteria
+                  </p>
+                </div>
+                <div onclick="event.stopPropagation(); goToPage(7)" class="cursor-pointer group bg-olive/90 hover:bg-olive border-l-2 border-gold-bright p-2 rounded-r transition">
+                  <span class="text-[9px] font-bold text-gold-light uppercase block">Pag. 07</span>
+                  <p class="text-[11px] font-bold text-white group-hover:text-gold-light leading-snug">
+                    Admision Anticipada AF-2027
+                  </p>
+                </div>
+                <div onclick="event.stopPropagation(); goToPage(12)" class="cursor-pointer group bg-olive/90 hover:bg-olive border-l-2 border-gold-bright p-2 rounded-r transition">
+                  <span class="text-[9px] font-bold text-gold-light uppercase block">Pag. 12 - 13</span>
+                  <p class="text-[11px] font-bold text-white group-hover:text-gold-light leading-snug">
+                    Campeones Absolutos en Pentatlon Militar
+                  </p>
+                </div>
+                <div onclick="event.stopPropagation(); goToPage(10)" class="cursor-pointer group bg-olive/90 hover:bg-olive border-l-2 border-gold-bright p-2 rounded-r transition">
+                  <span class="text-[9px] font-bold text-gold-light uppercase block">Pag. 10 &amp; 14</span>
+                  <p class="text-[11px] font-bold text-white group-hover:text-gold-light leading-snug">
+                    Modernizacion Tecnologica e Innovacion
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 2,
+        title: "Indice Interactivo y Editorial",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b-2 border-olive pb-2 mb-3">
+                <span class="text-[10px] font-bold tracking-[0.2em] text-olive uppercase">Sumario General</span>
+                <span class="text-[10px] font-semibold text-gold-dark">NOVIEMBRE 2026</span>
+              </div>
+
+              <h2 class="font-cinzel text-xl sm:text-2xl font-extrabold text-navy tracking-wide mb-3">
+                Indice Interactivo
+              </h2>
+
+              <div class="space-y-1.5 text-xs">
+                ${[
+                  { p: 3, label: "Marcha de Fortalecimiento: Espiritu de Infanteria", cat: "Instruccion" },
+                  { p: 4, label: "Carrera Motivacional por el Dia de la Infanteria", cat: "Mistica" },
+                  { p: 5, label: "Homenaje a la Gloriosa Arma de Infanteria", cat: "Ceremonia" },
+                  { p: 6, label: "Clausura de los Programas de Especializacion", cat: "Academico" },
+                  { p: 7, label: "Inicio del Proceso de Admision Anticipado AF-2027", cat: "Admision" },
+                  { p: 8, label: "Intercambio Academico Militar Peru - Argentina", cat: "Cooperacion" },
+                  { p: 9, label: "Sustentacion de Trabajos de Aplicacion Profesional (TAP)", cat: "Titulacion" },
+                  { p: 10, label: "Modernizacion Tecnologica y Capacitacion Docente", cat: "Tecnologia" },
+                  { p: 11, label: "Clausura del IX Programa de Gestion en Municiones", cat: "Especialidad" },
+                  { p: 12, label: "Dominio en el Podio Deportivo y Taekwondo", cat: "Deportes" },
+                  { p: 13, label: "Campeones en Pentatlon Militar y Dia del Soldado", cat: "Institucional" },
+                  { p: 14, label: "Innovacion Cientifica Aguila Mochila HF y Cierre", cat: "Ciencia" }
+                ].map(item => `
+                  <button onclick="event.stopPropagation(); goToPage(${item.p})" class="w-full flex items-center justify-between py-1 px-2 rounded hover:bg-olive/10 transition text-left group border-b border-slate-200/80">
+                    <div class="pr-2">
+                      <span class="text-[9px] font-bold uppercase tracking-wider text-gold-dark block">${item.cat}</span>
+                      <span class="font-semibold text-navy group-hover:text-olive text-[11px] leading-tight block">${item.label}</span>
+                    </div>
+                    <span class="font-cinzel font-bold text-xs px-2 py-0.5 rounded bg-olive text-gold-light shrink-0">
+                      ${String(item.p).padStart(2, '0')}
+                    </span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="mt-3 bg-olive text-white p-3 rounded-lg border-l-4 border-gold-bright shadow-sm">
+              <h3 class="font-cinzel text-xs font-bold text-gold-bright uppercase tracking-wider mb-1">Nota Editorial</h3>
+              <p class="font-lora text-[11px] leading-relaxed text-slate-100">
+                Durante noviembre de 2026, la Escuela Tecnica del Ejercito reafirmo su liderazgo en la formacion integral de los futuros tecnicos militares del Peru, conjugando mistica guerrera, rigor academico, modernizacion tecnologica e innovacion cientifica al servicio de la Patria.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 3,
+        title: "Marcha de Fortalecimiento",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2.5">
+                <span class="text-[10px] font-bold tracking-widest text-olive uppercase">147.o Aniversario del Arma de Infanteria</span>
+                <span class="text-[10px] font-bold text-slate-400">ETE &bull; INSTRUCCION</span>
+              </div>
+
+              <h2 class="font-cinzel text-lg sm:text-xl font-extrabold text-navy leading-snug mb-2">
+                MARCHA DE FORTALECIMIENTO: FORJANDO EL ESPIRITU DE INFANTERIA
+              </h2>
+
+              <div class="rounded-lg overflow-hidden border border-olive/30 shadow-md mb-3">
+                <div class="h-44 sm:h-48 w-full">
+                  ${Artworks.marchaInf}
+                </div>
+                <div class="bg-olive-dark text-slate-200 text-[10px] px-3 py-1.5 italic">
+                  Instructores y Batallon de Alumnos de la ETE durante el desplazamiento tactico conmemorativo.
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-lora text-xs text-slate-700 leading-relaxed text-justify">
+                <p class="drop-cap">
+                  En el marco de las celebraciones por el 147.o aniversario de la gloriosa Arma de Infanteria, nuestros instructores de la Escuela Tecnica del Ejercito, junto al Batallon de Alumnos, participaron en una exigente marcha de fortalecimiento, actividad orientada a potenciar la preparacion fisica, mental y tactica de nuestros futuros suboficiales.
+                </p>
+                <div class="flex flex-col justify-between">
+                  <p>
+                    Esta jornada fortalece la resistencia, la disciplina, el espiritu de cuerpo y la capacidad de afrontar desafios en terrenos complejos con determinacion, cualidades fundamentales en la formacion de profesionales militares comprometidos con el servicio y el cumplimiento de la mision.
+                  </p>
+                  <div class="mt-2 bg-paper-warm border-l-4 border-olive px-3 py-1.5 rounded-r">
+                    <p class="font-cinzel font-extrabold text-olive text-xs tracking-wider">
+                      PASO DE VENCEDORES!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
+              <span>Escuela Tecnica del Ejercito</span>
+              <span class="font-cinzel font-bold text-navy">Pagina 03</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 4,
+        title: "Carrera Motivacional",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2.5">
+                <span class="text-[10px] font-bold tracking-widest text-sky-800 uppercase">Mistica y Camaraderia</span>
+                <span class="text-[10px] font-bold text-slate-400">ANIVERSARIO INFANTERIA</span>
+              </div>
+
+              <h2 class="font-cinzel text-lg sm:text-xl font-extrabold text-navy leading-snug mb-2">
+                CARRERA MOTIVACIONAL POR EL ANIVERSARIO DEL ARMA DE INFANTERIA
+              </h2>
+
+              <div class="rounded-lg overflow-hidden border border-sky-700/30 shadow-md mb-3">
+                <div class="h-44 sm:h-48 w-full">
+                  ${Artworks.carreraInf}
+                </div>
+                <div class="bg-navy text-slate-200 text-[10px] px-3 py-1.5 italic">
+                  El Director y Subdirector de la ETE lideran al Batallon de Alumnos vistiendo el distintivo color celeste.
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-lora text-xs text-slate-700 leading-relaxed text-justify">
+                <p class="drop-cap">
+                  En el marco de las actividades conmemorativas por el aniversario de la gloriosa Arma de Infanteria, la Escuela Tecnica del Ejercito realizo una vibrante carrera motivacional, encabezada por nuestro senor Director y senor Subdirector, ambos integrantes de esta gloriosa Arma, quienes participaron junto a nuestro personal militar, el Batallon de Alumnos y el personal de tropa.
+                </p>
+                <div class="flex flex-col justify-between">
+                  <p>
+                    Luciendo con orgullo el distintivo color celeste que identifica a nuestros infantes de hoy, manana y siempre, esta actividad fortalecio el espiritu de cuerpo, elevo la moral y promovio la disciplina, la resistencia fisica y la camaraderia en nuestras filas.
+                  </p>
+                  <div class="mt-2 bg-sky-900 text-white px-3 py-1.5 rounded text-center shadow-sm">
+                    <span class="font-cinzel font-extrabold text-xs tracking-widest text-sky-200">INFANTERIA, ACCION!</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
+              <span class="font-cinzel font-bold text-navy">Pagina 04</span>
+              <span>Edicion Noviembre 2026</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 5,
+        title: "Homenaje a la Infanteria",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2.5">
+                <span class="text-[10px] font-bold tracking-widest text-olive uppercase">Batalla de Tarapaca &bull; 27 de Noviembre</span>
+                <span class="text-[10px] font-bold text-slate-400">CEREMONIA CENTRAL</span>
+              </div>
+
+              <h2 class="font-cinzel text-lg sm:text-xl font-extrabold text-navy leading-snug mb-2">
+                HOMENAJE A LA GLORIOSA ARMA DE INFANTERIA
+              </h2>
+
+              <div class="rounded-lg overflow-hidden border border-olive/30 shadow-md mb-3">
+                <div class="h-44 sm:h-48 w-full">
+                  ${Artworks.homenajeInf}
+                </div>
+                <div class="bg-olive-dark text-slate-200 text-[10px] px-3 py-1.5 italic">
+                  Solemne ceremonia y desfile de honor en el Patio de Armas de la Escuela Tecnica del Ejercito.
+                </div>
+              </div>
+
+              <div class="space-y-2.5 font-lora text-xs text-slate-700 leading-relaxed text-justify">
+                <p class="drop-cap">
+                  En el marco del 147.o aniversario de la Batalla de Tarapaca y Dia del Arma de Infanteria, rendimos homenaje a los valerosos infantes mediante una solemne ceremonia en el Patio de Armas de nuestra prestigiosa casa de formacion, presidida por nuestro Director, oficial de esta gloriosa arma, con la participacion del personal militar y el Batallon de Alumnos.
+                </p>
+                <p>
+                  Con orgullo y profundo espiritu militar, honramos el legado heroico del <strong>Gran Mariscal Andres Avelino Caceres Dorregaray</strong>, Patrono del Arma de Infanteria y ejemplo eterno de valor, entrega y amor a la patria.
+                </p>
+              </div>
+
+              <div class="mt-2.5 flex items-center justify-between bg-olive text-gold-light px-3.5 py-2 rounded-lg border border-gold/40">
+                <span class="font-cinzel font-bold text-xs">INFANTERIA!... ACCION!</span>
+                <span class="font-cinzel font-bold text-xs text-white">Paso de Vencedores!</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
+              <span>Patio de Armas &bull; Chorrillos</span>
+              <span class="font-cinzel font-bold text-navy">Pagina 05</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 6,
+        title: "Clausura Programas Especializacion",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2.5">
+                <span class="text-[10px] font-bold tracking-widest text-red-800 uppercase">Perfeccionamiento Doctrinario</span>
+                <span class="text-[10px] font-bold text-slate-400">COEDE &bull; ETE</span>
+              </div>
+
+              <h2 class="font-cinzel text-lg sm:text-xl font-extrabold text-navy leading-snug mb-2">
+                CLAUSURA DE LOS PROGRAMAS DE ESPECIALIZACION
+              </h2>
+
+              <div class="rounded-lg overflow-hidden border border-slate-300 shadow-md mb-3">
+                <div class="h-44 sm:h-48 w-full">
+                  ${Artworks.clausuraEsp}
+                </div>
+                <div class="bg-navy text-slate-200 text-[10px] px-3 py-1.5 italic">
+                  El Comandante General del COEDE presidio la ceremonia de clausura en el Patio de Honor.
+                </div>
+              </div>
+
+              <div class="space-y-2.5 font-lora text-xs text-slate-700 leading-relaxed text-justify">
+                <p class="drop-cap">
+                  En el Patio de Honor de nuestra prestigiosa casa de formacion, se llevo a cabo la ceremonia de clausura de los Programas de Especializacion (<strong>Basico, Avanzado, Superior y Especialista Tecnico</strong>), desarrollados durante el segundo semestre en las diferentes escuelas de armas y servicios. El acto fue presidido por el Comandante General del Comando de Educacion y Doctrina del Ejercito (COEDE), <strong>GRAL DIV Francisco Javier Costa Gallegos</strong>.
+                </p>
+                <p>
+                  Durante este significativo acto, se distinguio con medallas academicas y placas de reconocimiento a quienes ocuparon los primeros puestos, destacando su esfuerzo, dedicacion y excelencia academica al servicio de la patria.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
+              <span class="font-cinzel font-bold text-navy">Pagina 06</span>
+              <span>Excelencia Academica Militar</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 7,
+        title: "Admision Anticipada AF-2027",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2.5">
+                <span class="text-[10px] font-bold tracking-widest text-olive uppercase">Nuevas Generaciones</span>
+                <span class="text-[10px] font-bold text-slate-400">ADMISION AF-2027</span>
+              </div>
+
+              <h2 class="font-cinzel text-lg sm:text-xl font-extrabold text-navy leading-snug mb-2">
+                INICIAMOS EL PROCESO DE ADMISION ANTICIPADO AF-2027!
+              </h2>
+
+              <div class="rounded-lg overflow-hidden border border-olive/30 shadow-md mb-3">
+                <div class="h-44 sm:h-48 w-full">
+                  ${Artworks.admision2027}
+                </div>
+                <div class="bg-olive-dark text-slate-200 text-[10px] px-3 py-1.5 italic">
+                  Postulantes reciben orientacion oficial en las instalaciones de la Escuela Tecnica del Ejercito.
+                </div>
+              </div>
+
+              <div class="space-y-2.5 font-lora text-xs text-slate-700 leading-relaxed text-justify">
+                <p class="drop-cap">
+                  La Escuela Tecnica del Ejercito dio inicio al proceso de admision, modalidad anticipado AF-2027, con una jornada de orientacion dirigida a nuestros postulantes, brindandoles informacion detallada sobre las evaluaciones, procedimientos y disposiciones correspondientes a las diferentes etapas del concurso.
+                </p>
+                <div class="bg-paper-warm border border-gold/40 rounded-lg p-2.5 flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-olive text-gold-bright flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+                  <p class="text-[11.5px] text-slate-800">
+                    Asimismo, se desarrollo con rigurosidad la <strong>evaluacion psicologica</strong>, como parte fundamental del proceso de admision, contribuyendo a una seleccion integral de los futuros integrantes de nuestra institucion.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
+              <span>Vocacion y Servicio Militar</span>
+              <span class="font-cinzel font-bold text-navy">Pagina 07</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 8,
+        title: "Intercambio Peru - Argentina",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2.5">
+                <span class="text-[10px] font-bold tracking-widest text-sky-800 uppercase">Cooperacion Internacional</span>
+                <span class="text-[10px] font-bold text-slate-400">PERU &bull; ARGENTINA</span>
+              </div>
+
+              <h2 class="font-cinzel text-lg sm:text-xl font-extrabold text-navy leading-snug mb-2">
+                INTERCAMBIO ACADEMICO MILITAR PERU - ARGENTINA
+              </h2>
+
+              <div class="rounded-lg overflow-hidden border border-slate-300 shadow-md mb-3">
+                <div class="h-44 sm:h-48 w-full">
+                  ${Artworks.intercambioArg}
+                </div>
+                <div class="bg-navy text-slate-200 text-[10px] px-3 py-1.5 italic">
+                  Saludo protocolar de la delegacion de la Escuela de Suboficiales Sargento Cabral en la Direccion de la ETE.
+                </div>
+              </div>
+
+              <div class="space-y-2.5 font-lora text-xs text-slate-700 leading-relaxed text-justify">
+                <p class="drop-cap">
+                  Nuestra casa de estudios recibio a la delegacion de alumnos de la <strong>Escuela de Suboficiales Sargento Cabral del Ejercito Argentino</strong>, en el marco de los acuerdos de cooperacion academica y militar entre ambos paises hermanos. El encuentro coincidió con las actividades conmemorativas por el aniversario del Arma de Infanteria.
+                </p>
+                <p>
+                  Alumnos de ambas instituciones compartieron experiencias doctrinales, visitaron instalaciones historicas y participaron activamente en las <strong>Olimpiadas de Infanteria</strong>, fortaleciendo los lazos de camaraderia y hermandad militar entre Peru y Argentina.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
+              <span class="font-cinzel font-bold text-navy">Pagina 08</span>
+              <span>Hermandad de los Ejercitos de America</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 9,
+        title: "Sustentacion de TAP",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2.5">
+                <span class="text-[10px] font-bold tracking-widest text-olive uppercase">Titulacion Tecnica Superior</span>
+                <span class="text-[10px] font-bold text-slate-400">PROMOCION AF-2026</span>
+              </div>
+
+              <h2 class="font-cinzel text-lg sm:text-xl font-extrabold text-navy leading-snug mb-2">
+                SUBOFICIALES CONTINUAN SU PROCESO DE SUSTENTACION DE TRABAJOS DE APLICACION PROFESIONAL
+              </h2>
+
+              <div class="rounded-lg overflow-hidden border border-olive/30 shadow-md mb-3">
+                <div class="h-44 sm:h-48 w-full">
+                  ${Artworks.sustentacionTap}
+                </div>
+                <div class="bg-olive-dark text-slate-200 text-[10px] px-3 py-1.5 italic">
+                  Sustentacion tecnica de proyectos de ingenieria y mantenimiento ante el jurado evaluador de la ETE.
+                </div>
+              </div>
+
+              <div class="space-y-2.5 font-lora text-xs text-slate-700 leading-relaxed text-justify">
+                <p class="drop-cap">
+                  Como parte de su proceso de titulacion, los Suboficiales de la promocion AF-2026 sustentan sus <strong>Trabajos de Aplicacion Profesional (TAP)</strong>, demostrando los solidos conocimientos y competencias tecnicas adquiridas durante su formacion academica y militar.
+                </p>
+                <p>
+                  Este riguroso proceso permite evidenciar su capacidad para disenar y aplicar soluciones reales en el ambito de sus especialidades operativas, constituyendo un requisito fundamental para obtener el titulo de <strong>Profesional Tecnico a nombre de la Nacion</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
+              <span>IESTPFFAA - Escuela Tecnica del Ejercito</span>
+              <span class="font-cinzel font-bold text-navy">Pagina 09</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 10,
+        title: "Modernizacion Tecnologica",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2">
+                <span class="text-[10px] font-bold tracking-widest text-olive uppercase">Transformacion Digital Educativa</span>
+                <span class="text-[10px] font-bold text-slate-400">INFRAESTRUCTURA</span>
+              </div>
+
+              <div class="mb-3">
+                <h2 class="font-cinzel text-base sm:text-[17px] font-extrabold text-navy leading-snug mb-1.5">
+                  MODERNIZACION TECNOLOGICA: ADQUISICION DE COMPUTADORAS, IMPRESORAS Y PIZARRAS INTELIGENTES
+                </h2>
+                <p class="font-lora text-[11.5px] text-slate-700 leading-relaxed text-justify">
+                  Como parte de su plan integral de fortalecimiento institucional, se concreto la entrega de un importante lote de equipos tecnologicos que incluye computadoras de ultima generacion, impresoras multifuncionales y pizarras inteligentes. Esta gestion moderniza oficinas administrativas y aulas academicas, agilizando los procesos internos y garantizando un soporte de alto rendimiento.
+                </p>
+              </div>
+
+              <div class="rounded-lg overflow-hidden border border-slate-300 shadow-sm mb-3">
+                <div class="h-36 sm:h-40 w-full">
+                  ${Artworks.modernizacionTech}
+                </div>
+              </div>
+
+              <div class="bg-paper-warm border-l-4 border-gold p-3 rounded-r-lg">
+                <h3 class="font-cinzel text-sm font-bold text-olive leading-snug mb-1">
+                  Docentes se capacitan en el uso de pantallas inteligentes Huawei
+                </h3>
+                <p class="font-lora text-[11.5px] text-slate-700 leading-relaxed text-justify">
+                  Con el objetivo de potenciar la interactividad tecnologica en el aula, el personal docente participo en una jornada practica sobre las nuevas pantallas inteligentes Huawei, explorando herramientas de <strong>proyeccion de planos, modelado 3D y conectividad multipantalla</strong> con dispositivos moviles para clases mas dinamicas y participativas.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
+              <span class="font-cinzel font-bold text-navy">Pagina 10</span>
+              <span>Innovacion Academica</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 11,
+        title: "Gestion en Municiones IATG",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2.5">
+                <span class="text-[10px] font-bold tracking-widest text-olive uppercase">Material de Guerra y Seguridad</span>
+                <span class="text-[10px] font-bold text-slate-400">PROGRAMA IATG</span>
+              </div>
+
+              <h2 class="font-cinzel text-lg sm:text-xl font-extrabold text-navy leading-snug mb-2">
+                CLAUSURA DEL IX PROGRAMA BASICO DE GESTION EN MUNICIONES (IATG)
+              </h2>
+
+              <div class="rounded-lg overflow-hidden border border-olive/30 shadow-md mb-3">
+                <div class="h-44 sm:h-48 w-full">
+                  ${Artworks.clausuraMuniciones}
+                </div>
+                <div class="bg-olive-dark text-slate-200 text-[10px] px-3 py-1.5 italic">
+                  Cuarenta alumnos de III Ano de Mecanico de Armamento, Municion y Produccion recibieron sus certificaciones.
+                </div>
+              </div>
+
+              <div class="space-y-2 font-lora text-[11.5px] text-slate-700 leading-relaxed text-justify">
+                <p class="drop-cap">
+                  En el Patio de Honor de la Escuela Tecnica del Ejercito se llevo a cabo la Ceremonia de Clausura del IX Programa Basico de Gestion en Municiones (IATG), presidida por el <strong>Crl EP Klauss Salomon Lozano Torres</strong>, Subdirector de la ETE, acompanado del <strong>Crl EP David Orlando Velita Velez</strong>, Director de la Escuela de Material de Guerra del Ejercito y del Centro de Capacitacion de Armas y Municiones Convencionales del Sector Defensa (CCAM).
+                </p>
+                <p>
+                  Dirigido a 40 alumnos de III Ano de la especialidad de Mecanico de Armamento, Municion y Produccion, quienes asumieron este exigente proceso con disciplina, responsabilidad y espiritu de superacion.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
+              <span>Estandares Internacionales IATG</span>
+              <span class="font-cinzel font-bold text-navy">Pagina 11</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 12,
+        title: "Podio Deportivo y Taekwondo",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2.5">
+                <span class="text-[10px] font-bold tracking-widest text-red-700 uppercase">Competencias Interescuelas FEDEMILPE</span>
+                <span class="text-[10px] font-bold text-slate-400">DEPORTES</span>
+              </div>
+
+              <h2 class="font-cinzel text-lg sm:text-xl font-extrabold text-navy leading-snug mb-2">
+                LA ESCUELA TECNICA DEL EJERCITO DOMINA EL PODIO DEPORTIVO
+              </h2>
+
+              <div class="rounded-lg overflow-hidden border border-slate-300 shadow-md mb-2.5">
+                <div class="h-40 sm:h-44 w-full">
+                  ${Artworks.podioDeportivo}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 mb-2.5">
+                <div class="bg-amber-50 border border-gold rounded-lg p-2 text-center">
+                  <span class="text-xs font-black text-amber-700 block">1ER PUESTO</span>
+                  <span class="text-[10px] font-bold text-navy">Tiro Deportivo</span>
+                </div>
+                <div class="bg-amber-50 border border-gold rounded-lg p-2 text-center">
+                  <span class="text-xs font-black text-amber-700 block">1ER PUESTO</span>
+                  <span class="text-[10px] font-bold text-navy">Pentatlon Militar</span>
+                </div>
+                <div class="bg-slate-100 border border-slate-300 rounded-lg p-2 text-center">
+                  <span class="text-xs font-black text-slate-700 block">2DO PUESTO</span>
+                  <span class="text-[10px] font-bold text-navy">Taekwondo</span>
+                </div>
+              </div>
+
+              <div class="space-y-2 font-lora text-[11.5px] text-slate-700 leading-relaxed text-justify">
+                <p>
+                  En el Patio de Armas se rindio reconocimiento a los equipos de Tiro Deportivo, Pentatlon y Taekwondo tras su sobresaliente actuacion en las Competencias Interescuelas organizadas por la Federacion Deportiva Militar del Peru (FEDEMILPE).
+                </p>
+                <p>
+                  Asimismo, en las instalaciones de la Fuerza Aerea del Peru, nuestros taekwondistas demostraron entrega, tecnica y disciplina en cada combate sobre el tatami, engrandeciendo la tradicion ganadora de la ETE.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
+              <span class="font-cinzel font-bold text-navy">Pagina 12</span>
+              <span>Espiritu Competitivo y Disciplina</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 13,
+        title: "Pentatlon y Dia del Soldado",
+        render: () => `
+          <div class="w-full h-full paper-texture p-5 sm:p-6 flex flex-col justify-between page-scroll overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2">
+                <span class="text-[10px] font-bold tracking-widest text-olive uppercase">Gloria Deportiva y Civismo</span>
+                <span class="text-[10px] font-bold text-slate-400">NOVIEMBRE 2026</span>
+              </div>
+
+              <h2 class="font-cinzel text-base sm:text-[17px] font-extrabold text-navy leading-snug mb-1.5">
+                CAMPEON ABSOLUTO EN PENTATLON MILITAR INTERESCUELAS 2026!
+              </h2>
+
+              <div class="rounded-lg overflow-hidden border border-gold/40 shadow-sm mb-2">
+                <div class="h-32 sm:h-36 w-full">
+                  ${Artworks.campeonesPentatlon}
+                </div>
+              </div>
+
+              <p class="font-lora text-[11px] text-slate-700 leading-relaxed text-justify mb-2.5">
+                La Escuela Tecnica del Ejercito se corono campeon absoluto en las categorias <strong>damas y varones</strong> del Pentatlon Militar Interescuelas (FEDEMILPE), superando a la CITEN y ESOFA en pista internacional, natacion utilitaria, lanzamiento de granadas y cross country. Asimismo, el personal de tropa del Servicio Militar Voluntario conquisto el triunfo para el Ejercito del Peru en cross country damas y varones.
+              </p>
+
+              <div class="bg-olive text-white p-3 rounded-lg border-l-4 border-gold-bright">
+                <div class="flex items-center justify-between mb-1">
+                  <h3 class="font-cinzel text-xs font-bold text-gold-bright uppercase">
+                    Homenaje al Soldado Peruano en su Dia
+                  </h3>
+                  <span class="text-[9px] bg-white/15 px-2 py-0.5 rounded font-semibold">4 de Noviembre</span>
+                </div>
+                <p class="font-lora text-[11px] text-slate-100 leading-relaxed text-justify">
+                  En el marco del 4 de noviembre, Dia del Soldado, y del 210.o aniversario del natalicio del <strong>Coronel Francisco Bolognesi</strong>, la ETE rindio homenaje a los soldados del Servicio Militar Voluntario con un almuerzo de camaraderia en gratitud a su valentia y vocacion de servicio.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
+              <span>Honor y Lealtad al Soldado</span>
+              <span class="font-cinzel font-bold text-navy">Pagina 13</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 14,
+        title: "Innovacion y Contraportada",
+        render: () => `
+          <div class="w-full h-full flex flex-col justify-between bg-navy-deep text-white relative overflow-hidden">
+            <div class="p-5 sm:p-6 bg-paper text-slate-800 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-gold/50 pb-1.5 mb-2">
+                  <span class="text-[10px] font-bold tracking-widest text-olive uppercase">Ciencia y Tecnologia Militar</span>
+                  <span class="text-[10px] font-bold text-gold-dark">PREMIO EJERCITO AF-2026</span>
+                </div>
+
+                <h2 class="font-cinzel text-base sm:text-lg font-extrabold text-navy leading-snug mb-2">
+                  ETE PARTICIPA EN EL CONCURSO PREMIO EJERCITO DEL PERU CON PROYECTO AGUILA MOCHILA HF
+                </h2>
+
+                <div class="rounded-lg overflow-hidden border border-slate-300 shadow-sm mb-2.5">
+                  <div class="h-32 sm:h-36 w-full">
+                    ${Artworks.aguilaMochilaHF}
+                  </div>
+                </div>
+
+                <p class="font-lora text-[11px] text-slate-700 leading-relaxed text-justify mb-2">
+                  Alumnos de la Especialidad de Tecnico Mecanico de Comunicaciones y Electronica participaron en el Concurso <em>Premio Ejercito del Peru, Estimulo a la Investigacion e Innovacion en Ciencia y Tecnologia AF-2026</em>, presentando el <strong>Sistema Automatizado para el Calculo y Optimizacion de Frecuencias HF en el Teatro de Operaciones, Aguila Mochila HF</strong>.
+                </p>
+
+                <div class="bg-paper-warm border border-olive/25 rounded-lg p-2">
+                  <span class="text-[9.5px] font-bold uppercase text-olive block mb-1">Equipo Investigador Reconocido:</span>
+                  <ul class="text-[11px] font-semibold text-navy space-y-0.5">
+                    <li>&bull; Alumno III T/MCE Mendoza Huamani Ronald</li>
+                    <li>&bull; Alumno III T/MCE Castillo Santisteban Rodrigo</li>
+                    <li>&bull; Alumno III T/MCE Donayre Ayala Anderson</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-olive-dark via-olive to-olive-dark px-6 py-4 border-t-2 border-gold-bright text-center relative">
+              <div class="w-11 h-12 mx-auto mb-1.5">
+                ${Artworks.eteCrest}
+              </div>
+              <p class="font-cinzel text-xs sm:text-sm font-black tracking-[0.22em] text-gold-bright uppercase">
+                DISCIPLINA, LEALTAD Y EFICIENCIA
+              </p>
+              <p class="text-[10px] text-slate-200 mt-1 font-medium">
+                Escuela Tecnica del Ejercito del Peru &bull; Comando de Educacion y Doctrina (COEDE)
+              </p>
+              <div class="mt-2 pt-2 border-t border-white/15 flex items-center justify-between text-[9px] text-gold-light/90">
+                <span>Edicion Mensual - Noviembre 2026</span>
+                <span>Chorrillos, Lima - Peru</span>
+                <span>Pagina 14</span>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    const TOTAL_PAGES = PagesData.length;
+    const TOTAL_SHEETS = TOTAL_PAGES / 2;
+    let currentSheet = 0;
+    let mobilePage = 1;
+
+    const bookStage = document.getElementById('bookStage');
+    const thicknessLeft = document.getElementById('thicknessLeft');
+    const thicknessRight = document.getElementById('thicknessRight');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const mobilePageCard = document.getElementById('mobilePageCard');
+
+    function buildDesktopFlipbook() {
+      const existingSheets = bookStage.querySelectorAll('.sheet');
+      existingSheets.forEach(s => s.remove());
+
+      for (let i = 0; i < TOTAL_SHEETS; i++) {
+        const frontPage = PagesData[i * 2];
+        const backPage = PagesData[i * 2 + 1];
+
+        const sheet = document.createElement('div');
+        sheet.className = 'sheet';
+        sheet.dataset.sheetIndex = i;
+        sheet.style.zIndex = TOTAL_SHEETS - i;
+
+        sheet.innerHTML = `
+          <div class="page-face page-front" data-action="next">
+            ${frontPage.render()}
+            <div class="page-curl-overlay"></div>
+            <div class="corner-hint-right" title="Siguiente pagina"></div>
+          </div>
+
+          <div class="page-face page-back" data-action="prev">
+            ${backPage.render()}
+            <div class="page-curl-overlay"></div>
+            <div class="corner-hint-left" title="Pagina anterior"></div>
+          </div>
+        `;
+
+        attachSheetInteractions(sheet, i);
+        bookStage.appendChild(sheet);
+      }
+
+      updateBookLayout();
+    }
+
+    function attachSheetInteractions(sheet, sheetIndex) {
+      let startX = 0;
+      let isDragging = false;
+      let hasMoved = false;
+
+      const onPointerDown = (e) => {
+        if (e.target.closest('button') || e.target.closest('[onclick]')) return;
+
+        startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+        isDragging = true;
+        hasMoved = false;
+      };
+
+      const onPointerMove = (e) => {
+        if (!isDragging) return;
+        const currentX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+        const deltaX = currentX - startX;
+
+        if (Math.abs(deltaX) > 10) {
+          hasMoved = true;
+          sheet.classList.add('dragging', 'flipping');
+          const stageWidth = bookStage.offsetWidth / 2;
+
+          if (sheetIndex === currentSheet && deltaX < 0) {
+            const progress = Math.min(1, Math.max(0, Math.abs(deltaX) / stageWidth));
+            sheet.style.transform = `rotateY(${-progress * 180}deg)`;
+          } else if (sheetIndex === currentSheet - 1 && deltaX > 0) {
+            const progress = Math.min(1, Math.max(0, deltaX / stageWidth));
+            sheet.style.transform = `rotateY(${-180 + progress * 180}deg)`;
+          }
+        }
+      };
+
+      const onPointerUp = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        sheet.classList.remove('dragging');
+
+        const endX = e.type.includes('mouse') ? e.clientX : (e.changedTouches ? e.changedTouches[0].clientX : startX);
+        const deltaX = endX - startX;
+
+        if (!hasMoved) {
+          if (sheetIndex === currentSheet) {
+            nextPage();
+          } else if (sheetIndex === currentSheet - 1) {
+            prevPage();
+          }
+        } else {
+          if (sheetIndex === currentSheet && deltaX < -55) {
+            nextPage();
+          } else if (sheetIndex === currentSheet - 1 && deltaX > 55) {
+            prevPage();
+          } else {
+            updateBookLayout();
+          }
+        }
+      };
+
+      sheet.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+
+      sheet.addEventListener('touchstart', onPointerDown, { passive: true });
+      sheet.addEventListener('touchmove', onPointerMove, { passive: true });
+      sheet.addEventListener('touchend', onPointerUp);
+    }
+
+    function updateBookLayout() {
+      const sheets = bookStage.querySelectorAll('.sheet');
+
+      sheets.forEach((sheet, idx) => {
+        sheet.classList.add('flipping');
+        setTimeout(() => sheet.classList.remove('flipping'), 850);
+
+        if (idx < currentSheet) {
+          sheet.style.transform = 'rotateY(-180deg)';
+          sheet.style.zIndex = idx + 1;
+        } else {
+          sheet.style.transform = 'rotateY(0deg)';
+          sheet.style.zIndex = TOTAL_SHEETS - idx + TOTAL_SHEETS;
+        }
+      });
+
+      if (currentSheet === 0) {
+        bookStage.style.transform = 'translateX(-25%)';
+        thicknessLeft.style.opacity = '0';
+        thicknessRight.style.opacity = '1';
+      } else if (currentSheet === TOTAL_SHEETS) {
+        bookStage.style.transform = 'translateX(25%)';
+        thicknessLeft.style.opacity = '1';
+        thicknessRight.style.opacity = '0';
+      } else {
+        bookStage.style.transform = 'translateX(0%)';
+        thicknessLeft.style.opacity = '1';
+        thicknessRight.style.opacity = '1';
+      }
+
+      updateUIControls();
+    }
+
+    function renderMobilePage(direction = null) {
+      if (direction === 'next') {
+        mobilePageCard.classList.add('turn-next');
+      } else if (direction === 'prev') {
+        mobilePageCard.classList.add('turn-prev');
+      }
+
+      setTimeout(() => {
+        const pageObj = PagesData[mobilePage - 1];
+        mobilePageCard.innerHTML = pageObj.render();
+        mobilePageCard.classList.remove('turn-next', 'turn-prev');
+        updateUIControls();
+      }, direction ? 180 : 0);
+    }
+
+    function updateUIControls() {
+      const isMobile = window.innerWidth <= 860;
+
+      if (isMobile) {
+        const pct = (mobilePage / TOTAL_PAGES) * 100;
+        progressBar.style.width = `${pct}%`;
+        pageIndicator.textContent = mobilePage === 1
+          ? `Portada • Pagina 1 de ${TOTAL_PAGES}`
+          : mobilePage === TOTAL_PAGES
+          ? `Contraportada • Pagina ${TOTAL_PAGES} de ${TOTAL_PAGES}`
+          : `Pagina ${mobilePage} de ${TOTAL_PAGES}`;
+
+        prevBtn.disabled = mobilePage <= 1;
+        nextBtn.disabled = mobilePage >= TOTAL_PAGES;
+      } else {
+        const pct = ((currentSheet) / TOTAL_SHEETS) * 100;
+        progressBar.style.width = `${Math.max(7.14, pct)}%`;
+
+        if (currentSheet === 0) {
+          pageIndicator.textContent = `Portada • Pagina 1 de ${TOTAL_PAGES}`;
+        } else if (currentSheet === TOTAL_SHEETS) {
+          pageIndicator.textContent = `Contraportada • Pagina ${TOTAL_PAGES} de ${TOTAL_PAGES}`;
+        } else {
+          const leftNum = currentSheet * 2;
+          const rightNum = leftNum + 1;
+          pageIndicator.textContent = `Paginas ${leftNum} - ${rightNum} de ${TOTAL_PAGES}`;
+        }
+
+        prevBtn.disabled = currentSheet <= 0;
+        nextBtn.disabled = currentSheet >= TOTAL_SHEETS;
+      }
+    }
+
+    function nextPage() {
+      const isMobile = window.innerWidth <= 860;
+      if (isMobile) {
+        if (mobilePage < TOTAL_PAGES) {
+          mobilePage++;
+          renderMobilePage('next');
+        }
+      } else {
+        if (currentSheet < TOTAL_SHEETS) {
+          currentSheet++;
+          updateBookLayout();
+        }
+      }
+    }
+
+    function prevPage() {
+      const isMobile = window.innerWidth <= 860;
+      if (isMobile) {
+        if (mobilePage > 1) {
+          mobilePage--;
+          renderMobilePage('prev');
+        }
+      } else {
+        if (currentSheet > 0) {
+          currentSheet--;
+          updateBookLayout();
+        }
+      }
+    }
+
+    function goToPage(pageNumber) {
+      const target = Math.min(TOTAL_PAGES, Math.max(1, pageNumber));
+      const isMobile = window.innerWidth <= 860;
+
+      if (isMobile) {
+        const dir = target >= mobilePage ? 'next' : 'prev';
+        mobilePage = target;
+        renderMobilePage(dir);
+      } else {
+        currentSheet = Math.floor(target / 2);
+        updateBookLayout();
+      }
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {
+            showToast('Modo lectura expandido activado');
+          });
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (err) {
+        showToast('Vista completa ajustada al contenedor');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2400);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextPage();
+      if (e.key === 'ArrowLeft') prevPage();
+    });
+
+    let mobileTouchStartX = 0;
+    mobilePageCard.addEventListener('touchstart', (e) => {
+      mobileTouchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    mobilePageCard.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].clientX - mobileTouchStartX;
+      if (diff < -45) nextPage();
+      if (diff > 45) prevPage();
+    });
+
+    window.addEventListener('resize', () => {
+      updateUIControls();
+    });
+
+    window.onload = function () {
+      buildDesktopFlipbook();
+      renderMobilePage();
+    };
+  </script>
+</body>
+</html>
